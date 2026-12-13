@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: hello-world-http
+  ai:
+    mcp:
+      server:
+        name: hello-world-http
+        # Streamable HTTP without sessions: every tool call is independent
+        protocol: STATELESS
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Who issues the tokens this server accepts
+          issuer-uri: http://127.0.0.1:9000
+
+server:
+  # Local proof of concept: only accept connections from this machine
+  address: 127.0.0.1
+  port: 8081

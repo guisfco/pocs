@@ -1,0 +1,29 @@
+server:
+  address: 127.0.0.1
+  port: 9000
+
+spring:
+  application:
+    name: auth-server
+  ai:
+    mcp:
+      authorizationserver:
+        dynamic-client-registration:
+          enabled: false
+  security:
+    user:
+      name: user
+      password: password
+    oauth2:
+      authorizationserver:
+        issuer: http://127.0.0.1:9000
+        client:
+          claude-code:
+            registration:
+              client-id: claude-code
+              client-authentication-methods: none
+              authorization-grant-types: authorization_code
+              redirect-uris: http://localhost:8090/callback
+            require-proof-key: true
+            token:
+              access-token-time-to-live: 1h
