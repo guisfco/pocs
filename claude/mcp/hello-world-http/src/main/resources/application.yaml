@@ -14,6 +14,11 @@ spring:
           # Who issues the tokens this server accepts
           issuer-uri: http://127.0.0.1:9000
 
+mcp:
+  api-keys: # API Key authorization method
+    ci-pipeline-client: secret123 # The final secret will be ci-pipeline.secret123
+    invoice-agent-client: secret321 # The final secret will be ci-pipeline.secret321
+
 server:
   # Local proof of concept: only accept connections from this machine
   address: 127.0.0.1

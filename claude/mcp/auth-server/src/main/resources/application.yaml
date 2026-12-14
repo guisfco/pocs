@@ -11,14 +11,14 @@ spring:
         dynamic-client-registration:
           enabled: false
   security:
-    user:
+    user: # OAuth2 user
       name: user
       password: password
     oauth2:
       authorizationserver:
         issuer: http://127.0.0.1:9000
         client:
-          claude-code:
+          claude-code: # OAuth2 authorization method
             registration:
               client-id: claude-code
               client-authentication-methods: none
@@ -27,3 +27,9 @@ spring:
             require-proof-key: true
             token:
               access-token-time-to-live: 1h
+          report-job: # Client credentials authorization method
+            registration:
+              client-id: report-job
+              client-secret: "{noop}report-secret"
+              client-authentication-methods: client_secret_basic
+              authorization-grant-types: client_credentials
